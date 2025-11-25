@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Opening DBohraMarket App...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+    .loader { font-size: 18px; color: #333; }
+  </style>
+</head>
+<body>
+  <div class="loader">Opening product in DBohraMarket App...</div>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const productId = urlParams.get("id");
+
+    if (productId) {
+      // Save to localStorage so app can use it after opening
+      localStorage.setItem("deepLinkProductId", productId);
+
+      // Attempt to open the app using custom scheme
+      const schemeUrl = `bohramarket://open?id=${productId}`;
+      const fallbackUrl = "https://play.google.com/store/apps/details?id=com.dbohra.market"; // 🔁 Replace with your real Play Store link
+
+      // Create invisible iframe for older Androids
+      const iframe = document.createElement("iframe");
+      iframe.style.display = "none";
+      iframe.src = schemeUrl;
+      document.body.appendChild(iframe);
+
+      // After delay, redirect to Play Store if app doesn't open
+      setTimeout(() => {
+        window.location.href = fallbackUrl;
+      }, 2000);
+    } else {
+      document.querySelector(".loader").textContent = "Invalid product link.";
+    }
+  </script>
+</body>
+</html>
